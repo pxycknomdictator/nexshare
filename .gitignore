@@ -1,0 +1,50 @@
+# compiled output
+dist/
+out/
+build/
+
+# dependencies
+node_modules/
+
+# env
+.env
+.env.*
+!.env.example
+
+# logs
+*.log
+logs/
+
+# cache
+.cache/
+.vite/
+.parcel-cache/
+
+# coverage
+coverage/
+
+# typescript
+*.tsbuildinfo
+
+# database
+*.dump
+*.sql.backup
+
+# temp
+tmp/
+temp/
+
+# system
+.DS_Store
+Thumbs.db
+
+# editor
+.idea/
+*.swp
+*.swo
+
+# generated files
+drizzle
+
+# editor
+.vscode/
