@@ -9,6 +9,7 @@ export const auth = betterAuth({
     secret: process.env.BETTER_AUTH_SECRET,
     trustedOrigins: [process.env.CLIENT_ORIGIN as string],
     database: drizzleAdapter(db, { provider: "pg", usePlural: true }),
+    verification: { storeIdentifier: "hashed", storeInDatabase: true },
     emailAndPassword: { enabled: true },
     plugins: [admin(), twoFactor(), lastLoginMethod()]
 });
