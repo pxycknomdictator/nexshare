@@ -2,6 +2,7 @@ import { db } from "@/db";
 import { sendEmail } from "@/lib/email";
 import { hashPassword, verifyPassword } from "@/lib/password";
 import { betterAuth } from "better-auth";
+import { passkey } from "@better-auth/passkey";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { admin, twoFactor, lastLoginMethod } from "better-auth/plugins";
 
@@ -44,5 +45,5 @@ export const auth = betterAuth({
         preserveSessionInDatabase: true,
         expiresIn: 1000 * 60 * 60 * 24 * 7
     },
-    plugins: [admin(), twoFactor(), lastLoginMethod()]
+    plugins: [admin(), twoFactor(), lastLoginMethod(), passkey()]
 });
