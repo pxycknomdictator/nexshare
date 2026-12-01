@@ -39,5 +39,10 @@ export const auth = betterAuth({
             });
         }
     },
+    session: {
+        storeSessionInDatabase: true,
+        preserveSessionInDatabase: true,
+        expiresIn: 1000 * 60 * 60 * 24 * 7
+    },
     plugins: [admin(), twoFactor(), lastLoginMethod()]
 });
