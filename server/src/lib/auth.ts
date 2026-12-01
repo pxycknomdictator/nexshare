@@ -1,5 +1,6 @@
 import { db } from "@/db";
 import { sendEmail } from "@/lib/email";
+import { hashPassword, verifyPassword } from "@/lib/password";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { admin, twoFactor, lastLoginMethod } from "better-auth/plugins";
@@ -21,6 +22,10 @@ export const auth = betterAuth({
                 subject: "Reset your password",
                 html: `Click the link to reset your password: ${url}`
             });
+        },
+        password: {
+            hash: async (password) => await hashPassword(password),
+            verify: async (data) => await verifyPassword(data)
         }
     },
     emailVerification: {
