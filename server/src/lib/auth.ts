@@ -1,4 +1,5 @@
 import { db } from "@/db";
+import { sendEmail } from "@/lib/email";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { admin, twoFactor, lastLoginMethod } from "better-auth/plugins";
@@ -10,6 +11,28 @@ export const auth = betterAuth({
     trustedOrigins: [process.env.CLIENT_ORIGIN as string],
     database: drizzleAdapter(db, { provider: "pg", usePlural: true }),
     verification: { storeIdentifier: "hashed", storeInDatabase: true },
-    emailAndPassword: { enabled: true },
+    emailAndPassword: {
+        enabled: true,
+        revokeSessionsOnPasswordReset: true,
+        resetPasswordTokenExpiresIn: 1000 * 60 * 15,
+        async sendResetPassword({ user, url }) {
+            void sendEmail({
+                to: user.email,
+                subject: "Reset your password",
+                html: `Click the link to reset your password: ${url}`
+            });
+        }
+    },
+    emailVerification: {
+        expiresIn: 1000 * 60 * 15,
+        autoSignInAfterVerification: true,
+        async sendVerificationEmail({ user, url }) {
+            void sendEmail({
+                to: user.email,
+                subject: "Verify your email address",
+                html: `Click the link to verify your email: ${url}`
+            });
+        }
+    },
     plugins: [admin(), twoFactor(), lastLoginMethod()]
 });
