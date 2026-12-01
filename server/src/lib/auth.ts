@@ -4,7 +4,12 @@ import { hashPassword, verifyPassword } from "@/lib/password";
 import { betterAuth } from "better-auth";
 import { passkey } from "@better-auth/passkey";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
-import { admin, twoFactor, lastLoginMethod } from "better-auth/plugins";
+import {
+    admin,
+    twoFactor,
+    lastLoginMethod,
+    magicLink
+} from "better-auth/plugins";
 
 export const auth = betterAuth({
     appName: "nexshare",
@@ -45,5 +50,22 @@ export const auth = betterAuth({
         preserveSessionInDatabase: true,
         expiresIn: 1000 * 60 * 60 * 24 * 7
     },
-    plugins: [admin(), twoFactor(), lastLoginMethod(), passkey()]
+    plugins: [
+        admin(),
+        twoFactor(),
+        lastLoginMethod(),
+        passkey(),
+        magicLink({
+            storeToken: "hashed",
+            expiresIn: 1000 * 60 * 15,
+            rateLimit: { window: 1000 * 60 * 15, max: 5 },
+            async sendMagicLink({ email, url }) {
+                void sendEmail({
+                    to: email,
+                    subject: "Your magic link",
+                    html: `Click the link to sign in: ${url}`
+                });
+            }
+        })
+    ]
 });
