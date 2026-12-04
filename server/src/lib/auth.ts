@@ -50,6 +50,12 @@ export const auth = betterAuth({
         preserveSessionInDatabase: true,
         expiresIn: 1000 * 60 * 60 * 24 * 7
     },
+    socialProviders: {
+        github: {
+            clientId: process.env.GITHUB_CLIENT_ID as string,
+            clientSecret: process.env.GITHUB_CLIENT_SECRET as string
+        }
+    },
     plugins: [
         admin(),
         twoFactor(),
