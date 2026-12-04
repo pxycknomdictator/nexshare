@@ -54,6 +54,11 @@ export const auth = betterAuth({
         github: {
             clientId: process.env.GITHUB_CLIENT_ID as string,
             clientSecret: process.env.GITHUB_CLIENT_SECRET as string
+        },
+        microsoft: {
+            tenantId: process.env.MICROSOFT_TENANT_ID as string,
+            clientId: process.env.MICROSOFT_CLIENT_ID as string,
+            clientSecret: process.env.MICROSOFT_CLIENT_SECRET as string
         }
     },
     plugins: [
