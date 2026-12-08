@@ -14,7 +14,7 @@ node_modules/
 # lock files
 pnpm-lock.yaml
 
-# generated files
+# generated folder
 drizzle
 
 # docker
