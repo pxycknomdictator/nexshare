@@ -1,0 +1,24 @@
+# compiled output
+.next/
+dist/
+out/
+build/
+
+# dependencies
+node_modules/
+
+# env files
+.env
+.env.production
+
+# lock files
+pnpm-lock.yaml
+
+# generated files
+drizzle
+
+# docker
+data/
+
+# editor
+.vscode/
