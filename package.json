@@ -8,7 +8,9 @@
         "start": "next start",
         "lint": "eslint",
         "format": "prettier --write .",
-        "format:check": "prettier --check ."
+        "format:check": "prettier --check .",
+        "db:up": "sudo docker compose up -d",
+        "db:down": "sudo docker compose down"
     },
     "dependencies": {
         "next": "16.5.0",
