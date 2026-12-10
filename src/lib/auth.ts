@@ -9,6 +9,7 @@ export const auth = betterAuth({
     appName: "nexshare",
     baseURL: process.env.BETTER_AUTH_URL,
     secret: process.env.BETTER_AUTH_SECRET,
+    verification: { storeIdentifier: "hashed", storeInDatabase: true },
     emailAndPassword: { enabled: true },
     database: drizzleAdapter(db, { provider: "pg", usePlural: true }),
     plugins: [admin(), lastLoginMethod(), twoFactor(), passkey(), nextCookies()]
