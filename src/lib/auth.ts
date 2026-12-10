@@ -2,6 +2,7 @@ import { db } from "@/db";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
+import { admin, lastLoginMethod, twoFactor } from "better-auth/plugins";
 
 export const auth = betterAuth({
     appName: "nexshare",
@@ -9,5 +10,5 @@ export const auth = betterAuth({
     secret: process.env.BETTER_AUTH_SECRET,
     emailAndPassword: { enabled: true },
     database: drizzleAdapter(db, { provider: "pg", usePlural: true }),
-    plugins: [nextCookies()]
+    plugins: [admin(), lastLoginMethod(), twoFactor(), nextCookies()]
 });
