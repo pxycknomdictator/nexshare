@@ -1,4 +1,5 @@
 import { db } from "@/db";
+import { passkey } from "@better-auth/passkey";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
@@ -10,5 +11,5 @@ export const auth = betterAuth({
     secret: process.env.BETTER_AUTH_SECRET,
     emailAndPassword: { enabled: true },
     database: drizzleAdapter(db, { provider: "pg", usePlural: true }),
-    plugins: [admin(), lastLoginMethod(), twoFactor(), nextCookies()]
+    plugins: [admin(), lastLoginMethod(), twoFactor(), passkey(), nextCookies()]
 });

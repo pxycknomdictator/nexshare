@@ -4,8 +4,14 @@ import {
     lastLoginMethodClient,
     twoFactorClient
 } from "better-auth/client/plugins";
+import { passkeyClient } from "@better-auth/passkey/client";
 
 export const authClient = createAuthClient({
     baseURL: process.env.NEXT_BETTER_AUTH_URL,
-    plugins: [adminClient(), lastLoginMethodClient(), twoFactorClient()]
+    plugins: [
+        adminClient(),
+        lastLoginMethodClient(),
+        twoFactorClient(),
+        passkeyClient()
+    ]
 });
