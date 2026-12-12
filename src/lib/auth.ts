@@ -1,6 +1,8 @@
 import { db } from "@/db";
+import { redis } from "@/lib/storage";
 import { passwordService } from "@/services/password";
 import { passkey } from "@better-auth/passkey";
+import { redisStorage } from "@better-auth/redis-storage";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
@@ -11,6 +13,10 @@ export const auth = betterAuth({
     baseURL: process.env.BETTER_AUTH_URL,
     secret: process.env.BETTER_AUTH_SECRET,
     verification: { storeIdentifier: "hashed", storeInDatabase: true },
+    secondaryStorage: redisStorage({
+        client: redis,
+        keyPrefix: "better-auth:"
+    }),
     emailAndPassword: {
         enabled: true,
         password: {
