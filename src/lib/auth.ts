@@ -17,6 +17,16 @@ export const auth = betterAuth({
         client: redis,
         keyPrefix: "better-auth:"
     }),
+    session: {
+        storeSessionInDatabase: true,
+        preserveSessionInDatabase: true
+    },
+    advanced: {
+        cookiePrefix: "nexshare",
+        disableCSRFCheck: false,
+        useSecureCookies: process.env.NODE_ENV === "production",
+        database: { generateId: "uuid", validateSchema: true }
+    },
     emailAndPassword: {
         enabled: true,
         password: {
