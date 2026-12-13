@@ -27,6 +27,14 @@ export const auth = betterAuth({
         useSecureCookies: process.env.NODE_ENV === "production",
         database: { generateId: "uuid", validateSchema: true }
     },
+    account: {
+        storeStateStrategy: "database",
+        accountLinking: {
+            enabled: true,
+            allowUnlinkingAll: true,
+            trustedProviders: ["email-password", "github"]
+        }
+    },
     emailAndPassword: {
         enabled: true,
         password: {
