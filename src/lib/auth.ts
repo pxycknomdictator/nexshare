@@ -94,3 +94,6 @@ export const auth = betterAuth({
     database: drizzleAdapter(db, { provider: "pg", usePlural: true }),
     plugins: [admin(), lastLoginMethod(), twoFactor(), passkey(), nextCookies()]
 });
+
+export type AuthUser = typeof auth.$Infer.Session.user;
+export type AuthSession = typeof auth.$Infer.Session.session;
