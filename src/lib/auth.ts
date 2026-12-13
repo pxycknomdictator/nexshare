@@ -1,4 +1,5 @@
 import { db } from "@/db";
+import { users } from "@/db/schema";
 import { sendEmail } from "@/lib/email";
 import { redis } from "@/lib/storage";
 import { passwordService } from "@/services/password";
@@ -50,6 +51,15 @@ export const auth = betterAuth({
     emailVerification: {
         expiresIn: 1000 * 60 * 15,
         autoSignInAfterVerification: true,
+        async beforeEmailVerification({ id }) {
+            const user = await db.query.users.findFirst({
+                where: (users, { eq }) => eq(users.id, id)
+            });
+            if (!user) throw new Error("user not found");
+            if (user.emailVerified) {
+                throw new Error("email is already verified");
+            }
+        },
         async sendVerificationEmail({ user, url }) {
             void sendEmail({
                 to: user.email,
