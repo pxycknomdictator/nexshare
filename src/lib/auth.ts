@@ -62,6 +62,13 @@ export const auth = betterAuth({
                 subject: "New signup attempt detected",
                 html: `<p>A signup attempt was detected using your email address. If this wasn't you, you can safely ignore this email.</p>`
             });
+        },
+        async onPasswordReset({ user }) {
+            void sendEmail({
+                to: user.email,
+                subject: "Password changed successfully",
+                html: `<p>Your account password has been successfully changed. If you didn't make this change, please contact us immediately.</p>`
+            });
         }
     },
     emailVerification: {
