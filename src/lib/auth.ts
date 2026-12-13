@@ -39,6 +39,7 @@ export const auth = betterAuth({
     },
     emailAndPassword: {
         enabled: true,
+        requireEmailVerification: true,
         revokeSessionsOnPasswordReset: true,
         resetPasswordTokenExpiresIn: 1000 * 60 * 15,
         password: {
@@ -55,6 +56,13 @@ export const auth = betterAuth({
                 subject: "Reset your password",
                 html: `<p>Click the following link to reset your password: <a href="${url}">Reset Password</a></p>`
             });
+        },
+        async onExistingUserSignUp({ user }) {
+            void sendEmail({
+                to: user.email,
+                subject: "New signup attempt detected",
+                html: `<p>A signup attempt was detected using your email address. If this wasn't you, you can safely ignore this email.</p>`
+            });
         }
     },
     emailVerification: {
@@ -64,7 +72,9 @@ export const auth = betterAuth({
             const user = await db.query.users.findFirst({
                 where: (users, { eq }) => eq(users.id, id)
             });
+
             if (!user) throw new Error("user not found");
+
             if (user.emailVerified) {
                 throw new Error("email is already verified");
             }
