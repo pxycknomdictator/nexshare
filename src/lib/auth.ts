@@ -78,9 +78,7 @@ export const auth = betterAuth({
             const user = await db.query.users.findFirst({
                 where: (users, { eq }) => eq(users.id, id)
             });
-
             if (!user) throw new Error("user not found");
-
             if (user.emailVerified) {
                 throw new Error("email is already verified");
             }
