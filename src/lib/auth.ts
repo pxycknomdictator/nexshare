@@ -1,4 +1,5 @@
 import { db } from "@/db";
+import { sendEmail } from "@/lib/email";
 import { redis } from "@/lib/storage";
 import { passwordService } from "@/services/password";
 import { passkey } from "@better-auth/passkey";
@@ -44,6 +45,17 @@ export const auth = betterAuth({
             async verify({ hash, password }) {
                 return await passwordService.verify({ hash, password });
             }
+        }
+    },
+    emailVerification: {
+        expiresIn: 1000 * 60 * 15,
+        autoSignInAfterVerification: true,
+        async sendVerificationEmail({ user, url }) {
+            void sendEmail({
+                to: user.email,
+                subject: "Verify your email",
+                html: `<p>Click the following link to verify your email: <a href="${url}">Verify Email</a></p>`
+            });
         }
     },
     database: drizzleAdapter(db, { provider: "pg", usePlural: true }),
