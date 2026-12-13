@@ -1,5 +1,4 @@
 import { db } from "@/db";
-import { users } from "@/db/schema";
 import { sendEmail } from "@/lib/email";
 import { redis } from "@/lib/storage";
 import { passwordService } from "@/services/password";
