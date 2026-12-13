@@ -39,6 +39,8 @@ export const auth = betterAuth({
     },
     emailAndPassword: {
         enabled: true,
+        revokeSessionsOnPasswordReset: true,
+        resetPasswordTokenExpiresIn: 1000 * 60 * 15,
         password: {
             async hash(password) {
                 return await passwordService.hash(password);
@@ -46,6 +48,13 @@ export const auth = betterAuth({
             async verify({ hash, password }) {
                 return await passwordService.verify({ hash, password });
             }
+        },
+        async sendResetPassword({ user, url }) {
+            void sendEmail({
+                to: user.email,
+                subject: "Reset your password",
+                html: `<p>Click the following link to reset your password: <a href="${url}">Reset Password</a></p>`
+            });
         }
     },
     emailVerification: {
