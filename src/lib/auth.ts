@@ -92,6 +92,17 @@ export const auth = betterAuth({
         }
     },
     database: drizzleAdapter(db, { provider: "pg", usePlural: true }),
+    socialProviders: {
+        github: {
+            clientId: process.env.GITHUB_CLIENT_ID as string,
+            clientSecret: process.env.GITHUB_CLIENT_SECRET as string
+        },
+        microsoft: {
+            tenantId: process.env.MICROSOFT_TENANT_ID as string,
+            clientId: process.env.MICROSOFT_CLIENT_ID as string,
+            clientSecret: process.env.MICROSOFT_CLIENT_SECRET as string
+        }
+    },
     plugins: [admin(), lastLoginMethod(), twoFactor(), passkey(), nextCookies()]
 });
 
