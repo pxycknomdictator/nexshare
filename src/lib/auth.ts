@@ -92,6 +92,11 @@ export const auth = betterAuth({
         }
     },
     database: drizzleAdapter(db, { provider: "pg", usePlural: true }),
+    rateLimit: {
+        enabled: true,
+        max: 69,
+        windowMs: 1000 * 60 * 15
+    },
     user: {
         changeEmail: {
             enabled: true,
