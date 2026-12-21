@@ -92,6 +92,24 @@ export const auth = betterAuth({
         }
     },
     database: drizzleAdapter(db, { provider: "pg", usePlural: true }),
+    user: {
+        changeEmail: {
+            enabled: true,
+            updateEmailWithoutVerification: false,
+            async sendChangeEmailConfirmation({ user, url, newEmail }) {
+                void sendEmail({
+                    to: newEmail,
+                    subject: "Confirm your new email address",
+                    html: `<p>Click the following link to confirm your new email address: <a href="${url}">Confirm Email</a></p>`
+                });
+                void sendEmail({
+                    to: user.email,
+                    subject: "Email change requested",
+                    html: `<p>A request was made to change your email address. If this wasn't you, you can safely ignore this email.</p>`
+                });
+            }
+        }
+    },
     socialProviders: {
         github: {
             clientId: process.env.GITHUB_CLIENT_ID as string,
