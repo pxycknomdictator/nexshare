@@ -108,6 +108,24 @@ export const auth = betterAuth({
                     html: `<p>A request was made to change your email address. If this wasn't you, you can safely ignore this email.</p>`
                 });
             }
+        },
+        deleteUser: {
+            enabled: true,
+            deleteTokenExpiresIn: 1000 * 60 * 15,
+            async beforeDelete(user) {
+                void sendEmail({
+                    to: user.email,
+                    subject: "Account deletion requested",
+                    html: `<p>A request was made to delete your account. If this wasn't you, you can safely ignore this email.</p>`
+                });
+            },
+            async sendDeleteAccountVerification({ user, url }) {
+                void sendEmail({
+                    to: user.email,
+                    subject: "Confirm your account deletion",
+                    html: `<p>Click the following link to confirm your account deletion: <a href="${url}">Delete Account</a></p>`
+                });
+            }
         }
     },
     socialProviders: {
