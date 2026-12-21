@@ -94,8 +94,23 @@ export const auth = betterAuth({
     database: drizzleAdapter(db, { provider: "pg", usePlural: true }),
     rateLimit: {
         enabled: true,
-        max: 69,
-        windowMs: 1000 * 60 * 15
+        max: 100,
+        window: 60,
+        customRules: {
+            "/sign-in/**": { window: 60, max: 5 },
+            "/sign-up/**": { window: 60, max: 5 },
+            "/change-password": { window: 60, max: 5 },
+            "/change-email": { window: 60, max: 5 },
+            "/request-password-reset": { window: 60, max: 3 },
+            "/forget-password/**": { window: 60, max: 3 },
+            "/reset-password": { window: 60, max: 3 },
+            "/reset-password/**": { window: 60, max: 3 },
+            "/send-verification-email": { window: 60, max: 3 },
+            "/verify-email": { window: 60, max: 5 },
+            "/two-factor/**": { window: 60, max: 5 },
+            "/passkey/**": { window: 60, max: 10 },
+            "**": { window: 60, max: 100 }
+        }
     },
     user: {
         changeEmail: {
