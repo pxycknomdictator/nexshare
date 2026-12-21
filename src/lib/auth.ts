@@ -96,6 +96,7 @@ export const auth = betterAuth({
         enabled: true,
         max: 100,
         window: 60,
+        storage: "secondary-storage",
         customRules: {
             "/sign-in/**": { window: 60, max: 5 },
             "/sign-up/**": { window: 60, max: 5 },
