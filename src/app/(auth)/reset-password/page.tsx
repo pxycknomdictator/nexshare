@@ -1,3 +1,9 @@
+import { ResetPasswordForm } from "@/features/auth/components/forms/ResetPasswordForm";
+
 export default function ResetPassword() {
-    return <h1 className="text-2xl font-medium m-4">Reset Password!</h1>;
+    return (
+        <div>
+            <ResetPasswordForm />
+        </div>
+    );
 }
