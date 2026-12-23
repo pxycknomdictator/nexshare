@@ -1,3 +1,9 @@
+import { VerifyTOTPForm } from "@/features/auth/components/forms/VerifyTOTPForm";
+
 export default function VerifyTOTP() {
-    return <h1 className="text-2xl font-medium m-4">Verify TOTP!</h1>;
+    return (
+        <div>
+            <VerifyTOTPForm />
+        </div>
+    );
 }
