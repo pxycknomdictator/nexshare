@@ -1,3 +1,9 @@
+import { SigninForm } from "@/features/auth/components/forms/SigninForm";
+
 export default function SignIn() {
-    return <h1 className="text-2xl font-medium m-4">Signin!</h1>;
+    return (
+        <div>
+            <SigninForm />
+        </div>
+    );
 }
