@@ -1,5 +1,5 @@
 "use client";
 
 export function VerifyTOTPForm() {
-    return <h1>Verify TOTP form!</h1>;
+    return <h1 className="text-2xl font-medium m-4">Verify TOTP form!</h1>;
 }
