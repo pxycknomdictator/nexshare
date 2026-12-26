@@ -34,7 +34,7 @@ export function OTPForm() {
                     <div>
                         Don't have an OTP?{" "}
                         <Link href="/two-factor/authenticator-app">
-                            Authenticator
+                            Authenticator app
                         </Link>
                     </div>
                 </section>
