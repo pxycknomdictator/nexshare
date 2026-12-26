@@ -23,6 +23,10 @@ export function SigninForm() {
                         </div>
                         <input type="password" id="password" name="password" />
                     </div>
+                    <div>
+                        <input type="checkbox" id="remember" name="remember" />
+                        <label htmlFor="remember">Remember me</label>
+                    </div>
                 </section>
                 <section>
                     <button type="submit">Sign in</button>
