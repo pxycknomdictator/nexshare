@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 
-export function VerifyOTPForm() {
+export function OTPForm() {
     return (
         <div>
             <form className="p-4">
                 <section>
-                    <h1 className="text-2xl font-medium">Verify OTP</h1>
+                    <h1 className="text-2xl font-medium">OTP form!</h1>
                 </section>
                 <section className="space-y-2">
                     <div>
@@ -33,7 +33,7 @@ export function VerifyOTPForm() {
                     </span>
                     <div>
                         Don't have an OTP?{" "}
-                        <Link href="/two-factor/verify-totp">
+                        <Link href="/two-factor/authenticator-app">
                             Authenticator
                         </Link>
                     </div>
