@@ -15,7 +15,12 @@ export function SigninForm() {
                         <input type="email" id="email" name="email" />
                     </div>
                     <div>
-                        <label htmlFor="password">Password</label>
+                        <div>
+                            <label htmlFor="password">Password</label>
+                            <Link href="/forgot-password">
+                                Forgot Password?
+                            </Link>
+                        </div>
                         <input type="password" id="password" name="password" />
                     </div>
                 </section>
