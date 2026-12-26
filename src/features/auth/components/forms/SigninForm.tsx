@@ -24,8 +24,12 @@ export function SigninForm() {
                         <input type="password" id="password" name="password" />
                     </div>
                     <div>
-                        <input type="checkbox" id="remember" name="remember" />
-                        <label htmlFor="remember">Remember me</label>
+                        <input
+                            type="checkbox"
+                            id="rememberMe"
+                            name="rememberMe"
+                        />
+                        <label htmlFor="rememberMe">Remember me</label>
                     </div>
                 </section>
                 <section>
