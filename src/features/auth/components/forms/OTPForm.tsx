@@ -11,8 +11,8 @@ export function OTPForm() {
                 </section>
                 <section className="space-y-2">
                     <div>
-                        <label htmlFor="otp">OTP</label>
-                        <input type="text" id="otp" name="otp" />
+                        <label htmlFor="code">OTP</label>
+                        <input type="text" id="code" name="code" />
                     </div>
                     <div>
                         <input

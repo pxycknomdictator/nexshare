@@ -11,8 +11,12 @@ export function ResetPasswordForm() {
                 </section>
                 <section className="space-y-2">
                     <div>
-                        <label htmlFor="password">New Password</label>
-                        <input type="password" id="password" name="password" />
+                        <label htmlFor="newPassword">New Password</label>
+                        <input
+                            type="password"
+                            id="newPassword"
+                            name="newPassword"
+                        />
                     </div>
                 </section>
                 <section>

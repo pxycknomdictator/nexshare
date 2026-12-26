@@ -11,8 +11,8 @@ export function TOTPForm() {
                 </section>
                 <section className="space-y-2">
                     <div>
-                        <label htmlFor="totp">TOTP</label>
-                        <input type="text" id="totp" name="totp" />
+                        <label htmlFor="code">TOTP</label>
+                        <input type="text" id="code" name="code" />
                     </div>
                     <div>
                         <input

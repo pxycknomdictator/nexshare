@@ -13,12 +13,8 @@ export function RecoveryCodeForm() {
                 </section>
                 <section className="space-y-2">
                     <div>
-                        <label htmlFor="recovery_code">Recovery code</label>
-                        <input
-                            type="text"
-                            id="recovery_code"
-                            name="recovery_code"
-                        />
+                        <label htmlFor="code">Recovery code</label>
+                        <input type="text" id="code" name="code" />
                     </div>
                     <div>
                         <input
