@@ -16,7 +16,7 @@ export function ForgotPasswordForm() {
                     </div>
                 </section>
                 <section>
-                    <button type="submit">Reset Password</button>
+                    <button type="submit">Send Reset Link</button>
                     <span>
                         Remember your password?{" "}
                         <Link href="/sign-in">Sign in</Link>
